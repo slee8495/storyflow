@@ -48,10 +48,10 @@ export async function computeOverallProgressPct(
   return Math.max(0, Math.min(100, pct));
 }
 
-// Seconds of narration per character, measured 2026-10-28 from the cached TTS clips (Gemini,
-// voice Aoede): 2,095 Korean characters of Gatsby ran 335s, 1,265 English characters of
-// Chatterley 87s. The 0.15s gap between clips is left out (under 3%).
-const SECONDS_PER_CHAR = { ko: 0.16, en: 0.069 } as const;
+// Seconds of narration per character. Re-measured 2026-12-01 for Grok's iris (speech tags on):
+// the first 8 chunks of Gatsby chapter 2 ran 0.129 s/char in Korean and 0.059 in English
+// (Gemini's Aoede, before it, was 0.16 / 0.069). The gap between clips is left out (under 3%).
+const SECONDS_PER_CHAR = { ko: 0.13, en: 0.059 } as const;
 
 // Retelling length per character of English source, from the novels already written (Anna
 // Karenina 0.46/0.87, Gatsby 0.52/0.95, Chatterley 0.53/0.95) — for a book with nothing

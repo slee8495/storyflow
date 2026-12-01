@@ -451,6 +451,24 @@ features without first re-confirming the licensing/personal-use constraint above
   can't replay the old voice. Narration downloaded before the switch stays under the old URL; the
   service worker falls back to it offline. Re-download a chapter's audio to get the new voice.
 
+## Narration voice: Grok TTS "iris", Brownie's voice (2026-12-01)
+
+- The reader's favorite voice is Brownie's (sl_strength `/api/speak`: `spacexai/grok-tts`, voice
+  `iris`). Picked by ear after hearing the same Gatsby ch.2 scene in Aoede, iris, and iris with
+  speech tags — the tagged one won. Wordflow switched the same day.
+- Grok ignores `instructions` (the SDK warns so). Acting comes from xAI speech tags inside the text:
+  inline `[pause] [long-pause] [laugh] [sigh] [breath]`, wrapping `<whisper> <slow> <soft>`. No
+  emotion tags exist. `src/lib/ai/speechTags.ts` has Haiku place them per chunk on a fresh
+  generation only (the audio is cached in Blob after that). The result is rejected — plain text is
+  spoken instead — unless stripping the tags gives back the exact same characters (whitespace and
+  quote style aside: Haiku turns “ ” into ").
+- Grok returns MP3, so `wavToMp3.ts` is gone (`@breezystack/lamejs` is still in package.json).
+- Blob keys are `tts/grok-iris/…`, keyed on the untagged text; URLs carry `&v=iris`.
+- iris is faster: 0.129 s/char Korean, 0.059 English (Aoede 0.16 / 0.069) — `SECONDS_PER_CHAR`
+  in progress.ts.
+- Films (worktree-chapter-film branch, not merged or running) narrate through this same route, so
+  any film made after the deploy gets iris.
+
 ## Fanny Hill (2026-10-14)
 
 - Fourth book, slug `fanny-hill`: John Cleland's Memoirs of a Woman of Pleasure, Project Gutenberg
