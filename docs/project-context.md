@@ -105,7 +105,7 @@ implementation this is modeled on. Key pattern to reuse:
   Google login, no billing, no admin panel, no multi-profile complexity — confirmed against the
   legal-scope note above (personal single-user app).
 - **Safari web app (PWA).** Installable to iOS home screen — `manifest.ts`, generative icon
-  (`src/lib/appIcon.tsx`, an indigo book with gold sound waves on paper), `apple-web-app` meta in
+  (`src/lib/appIcon.tsx`, four books on a shelf with a fifth leaning on them; 2026-12 — was an indigo book with gold sound waves), `apple-web-app` meta in
   `layout.tsx`, `standalone` display mode. Same pattern as Wordflow's PWA setup.
 - **TTS/audio: ported near-verbatim from Wordflow** (`src/lib/speak.ts`,
   `src/app/PlaybackProvider.tsx`, `src/app/NowPlayingBar.tsx`) — chunked sentence-level playback,
@@ -665,5 +665,5 @@ book slugs she can see (now `brothers-karamazov`). To share another book, add it
 redeploy (it's inlined at build time). With that variable set (`src/lib/share.ts`): the library
 lists only those books, every other book's pages and `/api/books/<slug>/**` are hidden by
 `src/proxy.ts`, the reading plan (`/plan`, `/api/plan` — the main reader's global list) is blocked
-and its link hidden, `GET /api/reader` returns no names, and the icon's book is rose instead of
-indigo. Unset on the main project, so nothing there changes.
+and its link hidden, `GET /api/reader` returns no names, and the icon's leaning book is rose instead of
+ink. Unset on the main project, so nothing there changes.
