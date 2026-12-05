@@ -67,7 +67,10 @@ async function targets(max: number) {
       bookId: chapters.bookId,
       chapterNumber: chapters.chapterNumber,
       translated: isNotNull(chapters.storyKo),
-      pictured: sql<boolean>`exists (select 1 from chapter_pictures p where p.chapter_id = ${chapters.id})`,
+      // Spelled out: drizzle renders ${chapters.id} here as a bare "id", which inside the subquery
+      // meant p.id — every chapter looked unpictured and the same 8 were redrawn each morning
+      // (found 2026-12-04).
+      pictured: sql<boolean>`exists (select 1 from chapter_pictures p where p.chapter_id = "chapters"."id")`,
     })
     .from(chapters)
     .where(inArray(chapters.bookId, bookIds));
