@@ -22,5 +22,9 @@ test("a tag outside the allowed list → rejected", () => {
 });
 
 test("an unclosed wrapping tag → rejected", () => {
-  assert.equal(validTagged(ko, "“<whisper>촛불은 왜?” 데이지가 말했다. “난 항상 놓쳐요.”"), false);
+  assert.equal(validTagged(ko, "“<soft>촛불은 왜?” 데이지가 말했다. “난 항상 놓쳐요.”"), false);
+});
+
+test("a whisper tag → rejected (whole passage read plainly)", () => {
+  assert.equal(validTagged(ko, "“<whisper>촛불은 왜?</whisper>” 데이지가 말했다. “난 항상 놓쳐요.”"), false);
 });

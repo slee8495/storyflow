@@ -2,13 +2,16 @@ import { gateway, generateText } from "ai";
 
 // Grok TTS takes no performance prompt (the `instructions` option is ignored — xAI says so in the
 // response warnings). The only way to make it act is to put speech tags inside the text itself:
-// inline [pause] [long-pause] [laugh] [sigh] [breath], and wrapping <whisper> <slow> <soft>.
+// inline [pause] [long-pause] [laugh] [sigh] [breath], and wrapping <whisper> <slow> <soft>
+// (we leave <whisper> out — see WRAPPING).
 // There are no emotion tags (angry, sad…). A cheap model places them per chunk, once — the audio
 // is cached in Blob after that, so this runs only on a fresh generation.
 const TAGGER_MODEL = "anthropic/claude-haiku-4.5";
 
 const INLINE = ["pause", "long-pause", "laugh", "sigh", "breath"];
-const WRAPPING = ["whisper", "slow", "soft"];
+// No <whisper>: the reader found it jarring that a line here and there was suddenly whispered
+// (2026-12-09). A tagger reply that still uses it fails validTagged and the plain text is read.
+const WRAPPING = ["slow", "soft"];
 
 const TAG_RE = new RegExp(`\\[(?:${INLINE.join("|")})\\]|</?(?:${WRAPPING.join("|")})>`, "g");
 
@@ -16,12 +19,12 @@ const PROMPT =
   "You are directing an audiobook narrator. Add speech tags to the passage below so the dialogue " +
   "is performed, not just read. Allowed tags ONLY:\n" +
   "- inline, placed at a point: [pause] [long-pause] [laugh] [sigh] [breath]\n" +
-  "- wrapping a complete phrase: <whisper>…</whisper> <slow>…</slow> <soft>…</soft>\n" +
+  "- wrapping a complete phrase: <slow>…</slow> <soft>…</soft>\n" +
   "Rules: never add, remove, reorder or change a single character of the passage — only insert tags. " +
   "Use them sparingly and only where the moment calls for it (a sneer → [laugh], a weary line → " +
-  "[sigh] or <slow>, a secret → <whisper>, tenderness or fear → <soft>, a beat before a reveal → " +
+  "[sigh] or <slow>, a secret, tenderness or fear → <soft>, a beat before a reveal → " +
   "[pause]). Plain narration usually needs nothing. A passage with nothing to perform comes back " +
-  "unchanged. Reply with the tagged passage only, no commentary.\n\nPassage:\n";
+  "unchanged. Never whisper. Reply with the tagged passage only, no commentary.\n\nPassage:\n";
 
 // Whitespace and quote style don't change what's spoken — and the tagger reliably straightens the
 // Korean retellings' curly quotes (“ ” → "), which without this rejected nearly every Korean chunk.
