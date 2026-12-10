@@ -93,7 +93,7 @@ function stripVerseMarkers(text: string): string {
 // app's web view) would keep replaying the previous voice for any chunk it has already fetched.
 // Bump this whenever the voice changes; the server ignores it. Downloads saved under the old URL
 // still play offline (public/sw.js falls back to them).
-const VOICE_VERSION = "iris";
+const VOICE_VERSION = "iris-nowhisper";
 
 function speechUrl(text: string): string {
   return `/api/speak?text=${encodeURIComponent(text)}&v=${VOICE_VERSION}`;

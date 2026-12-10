@@ -19,8 +19,9 @@ const VOICE = SPEECH_VOICE;
 function blobPathFor(text: string) {
   // Older voices' files (tts/nova/…, tts/gemini-aoede/…) stay in Blob storage, they're just never
   // looked up again. Keyed on the untagged text: the tags are a function of it.
+  // `-nowhisper`: audio cached before 2026-12-09 may carry a <whisper> line, so it's regenerated.
   const hash = createHash("sha256").update(`${SPEECH_MODEL_ID}:${VOICE}:${text}`).digest("hex");
-  return `tts/grok-${VOICE.toLowerCase()}/${hash}.mp3`;
+  return `tts/grok-${VOICE.toLowerCase()}-nowhisper/${hash}.mp3`;
 }
 
 // Neural TTS for reading passages/chat replies aloud, routed through AI Gateway. The client
